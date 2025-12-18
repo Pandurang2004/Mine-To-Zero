@@ -1,0 +1,86 @@
+/* styles.css */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #222; /* Black Background */
+    color: #f57c00; /* Orange Text */
+}
+
+
+
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.continue-button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-size: 16px;
+    color: white;
+    background-color: #4CAF50; /* Green background */
+    border: none;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.continue-button:hover {
+    background-color: #45a049; /* Darker green on hover */
+}
+
+/* Animation Container */
+.animation-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #000; /* Black Background */
+    color: #f57c00; /* Orange Text */
+    animation: fadeout 4s ease-out forwards;
+}
+
+.trophy {
+    font-size: 100px; /* Trophy Size */
+    margin-bottom: 20px;
+}
+
+.congratulations {
+    font-size: 30px;
+    animation: textPopUp 1.5s ease-out;
+}
+
+/* Text Pop-Up Animation */
+@keyframes textPopUp {
+    0% {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Fade-Out Animation */
+@keyframes fadeout {
+    0% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+/* Content Styling */
+.content {
+    padding: 20px;
+    background-color: #000; /* Black Background */
+    color: #f57c00; /* Orange Text */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    margin: 20px;
+    border-radius: 5px;
+}

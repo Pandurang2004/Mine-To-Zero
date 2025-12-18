@@ -1,0 +1,64 @@
+body {
+    background-color: #E8F5E9; /* Light green background */
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+h1 {
+    color: #388E3C; /* Dark green color */
+}
+
+h2 {
+    color: #1B5E20; /* Darker green color */
+    margin-top: 20px;
+}
+
+p {
+    color: #424242; /* Dark gray for better readability */
+}
+
+ul {
+    margin-left: 20px;
+}
+
+strong {
+    color: #388E3C; /* Dark green for highlighted text */
+}
+
+footer {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.continue-button {
+    background-color: #4CAF50; /* Green button */
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.continue-button:hover {
+    background-color: #45A049; /* Darker green on hover */
+}

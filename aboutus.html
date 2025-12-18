@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About - Mine to Zero</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-size: cover;
+    color: #333;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #0c1f35;
+      color: white;
+      padding: 1rem 2rem;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 1rem;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      background: white; 
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    
+    }
+    h2 {
+      color: #0c1f35;
+    }
+    section {
+      margin-bottom: 2rem;
+    }
+    ul {
+      line-height: 1.8;
+    }
+    .hero-image {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+    .team {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+    }
+    .member {
+      flex: 1;
+      min-width: 200px;
+      background: #f0f4f8;
+      padding: 1rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 60px;
+      background-color: #e2e8f0;
+      color: #555;
+    }
+  /* changed for blure the background img*/
+   .bg-blur {
+    background-image: url('images/coal_heros.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(8px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    z-index: -1;
+  }
+
+</style>
+</head>
+<body>
+  <header>
+    <h1>Mine to Zero</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="aboutus.html">About</a>
+      <a href="finalinputform.html">Calculator</a>
+      <a href="dashboard2.html">Dashboard</a>
+      <a href="contactus.html">Contact</a>
+    </nav>
+  </header>
+  <div class="container">
+    <section>
+      <h2>🌍 Purpose</h2>
+      <p>The <strong>Carbon Emission Predictor</strong> is an intelligent tool that estimates CO₂ emissions based on coal consumption data. It helps coal-based industries manage environmental impact and transition to greener practices.</p>
+      <ul>
+        <li>Calculate emissions based on coal usage patterns</li>
+        <li>Promote awareness about carbon impact</li>
+        <li>Support cleaner, sustainable energy initiatives</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🧠 How It Works</h2>
+      <ul>
+        <li>⛏ Quantity of coal used (in tons)</li>
+        <li>🔥 Type of coal (Bituminous, Lignite, Anthracite, etc.)</li>
+        <li>⚡ Energy output (in MWh)</li>
+        <li>📍 Mine location</li>
+      </ul>
+      <p><i>🌱 This project is a step toward responsible coal consumption and environmental sustainability.</i></p>
+    </section>
+
+    <section>
+      <h2>📊 Why It Matters</h2>
+      <p>Coal remains one of the largest contributors to CO₂ emissions globally. By quantifying emissions and providing actionable insights, this tool empowers industries to:</p>
+      <ul>
+        <li>Track carbon footprints over time</li>
+        <li>Compare emissions across mine locations</li>
+        <li>Adopt cleaner technologies based on data</li>
+      </ul>
+    </section>
+    <section>
+      <h2>🧮 What Is CO₂ Emission from Coal?</h2>
+      <p>
+        Burning coal releases carbon dioxide (CO₂) — a greenhouse gas contributing to climate change. Different types of coal emit different amounts of CO₂:
+      </p>
+      <ul>
+        <li>Bituminous coal emits ~2.86 tons of CO₂ per ton of coal burned</li>
+        <li>Lignite emits more due to higher moisture and lower energy content</li>
+        <li>Anthracite emits less CO₂ but is less commonly used</li>
+      </ul>
+    </section>
+    <section>
+      <h2>📊 Why Use a CO₂ Quantifier?</h2>
+      <p>
+        Manual tracking of emissions is complex. This predictor:
+      </p>
+      <ul>
+        <li>Provides real-time estimates</li>
+        <li>Supports regulatory compliance</li>
+        <li>Enables comparison between mines, energy outputs, and fuel types</li>
+      </ul>
+    </section>
+ 
+    <h2><img src="coaltruck.png.jpg" alt="coal_icon" width="30px" height="30px"> Track Carbon. Cut Emissions. Save Earth.</h2>
+
+    <section>
+      <h2>👥 Meet Our Team</h2>
+      <div class="team">
+        <div class="member">
+          <img src="hasan.jpg" alt="Team Member" width="100">
+          <h3>Hasan Sheikh</h3>
+          <p>Back-End Developer</p>
+        </div>
+        <div class="member">
+            <img src="shubham.jpg" alt="Team Member" width="100">
+            <h3>Subham Rode</h3>
+            <p>Front-End Developer</p>
+        </div>
+        <div class="member">
+            <img src="kartik.jpg" alt="Team Member" width="100">
+            <h3>Kartik Chavhan</h3>
+            <p>Front-End Developer</p>
+        </div>
+        <div class="member">
+            <img src="pandu.jpg" alt="Team Member" width="100">
+            <h3>Pandurang Bhosale</h3>
+            <p>AI/ML Engineer</p>
+        </div>
+        <div class="member">
+          <img src="sankshep.jpg" alt="Team Member" width="100">
+          <h3>Sankshap Sambhoj</h3>
+          <p>Data Scientist</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    &copy; 2025 Mine to Zero <br>
+    Track Carbon. Cut Emissions. Save Earth.
+  </footer>
+</body>
+<!-- changed for blure the background image -->
+<div class="bg-blur"></div>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methane Monitoring System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      background-color: #fff;
+      padding: 30px;
+      max-width: 600px;
+      margin: 0 auto;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    .step {
+      display: none;
+    }
+    .step.active {
+      display: block;
+    }
+    label {
+      margin-top: 15px;
+    }
+    input, select, textarea {
+      padding: 10px;
+      margin-top: 5px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      width: 100%;
+    }
+    .progress {
+      margin-top: 20px;
+      background-color: #ddd;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 20px;
+      width: 0%;
+      background-color: #4caf50;
+      transition: width 0.3s ease;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: space-between;
+    }
+    .description {
+      font-size: 0.9em;
+      color: #555;
+      margin-top: -10px;
+      margin-bottom: 15px;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 10px;
+      background-color: #e7f3fe;
+      border-left: 5px solid #2196F3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Methane Emission Entry</h1>
+    <form id="methaneForm">
+      <!-- Step 1 -->
+      <div class="step active" id="step1">
+        <label for="source">Emission Source:</label>
+        <select id="source" name="source" required>
+          <option value="">Select a source</option>
+          <option value="Manure Management">Manure Management</option>
+          <option value="Oil and Gas Systems">Oil and Gas Systems</option>
+          <option value="Wetlands">Wetlands</option>
+          <option value="Composting Facilities">Composting Facilities</option>
+        </select>
+
+        <label for="activity">Activity Type:</label>
+        <select id="activity" name="activity">
+          <option value="Livestock">Livestock</option>
+          <option value="Landfill">Landfill</option>
+          <option value="Rice Cultivation">Rice Cultivation</option>
+          <option value="Coal Mining">Coal Mining</option>
+        </select>
+        <div class="description" id="activityDesc"></div>
+
+        <div class="btn-group">
+          <button type="button" onclick="showStep(2)">Next</button>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step" id="step2">
+        <label for="amount">Amount of Methane (kg):</label>
+        <input type="number" id="amount" name="amount" step="0.01" required>
+
+        <label for="method">Measurement Method:</label>
+        <select id="method" name="method">
+          <option value="Sensor">Sensor</option>
+          <option value="Estimation">Estimation</option>
+          <option value="Survey">Survey</option>
+        </select>
+
+        <label for="date">Date of Measurement:</label>
+        <input type="date" id="date" name="date" required>
+
+        <div class="btn-group">
+          <button type="button" onclick="showStep(1)">Back</button>
+          <button type="button" onclick="submitForm()">Submit</button>
+        </div>
+      </div>
+
+      <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </form>
+
+    <div class="result" id="emissionResult" style="display:none;">
+      <strong>Total Methane Emission:</strong> <span id="totalEmission">0</span> kg CO₂e (approx.)
+    </div>
+  </div>
+
+  <script>
+    const steps = document.querySelectorAll('.step');
+    const progressBar = document.getElementById('progressBar');
+    const activitySelect = document.getElementById('activity');
+    const activityDesc = document.getElementById('activityDesc');
+    const amountInput = document.getElementById('amount');
+    const resultBox = document.getElementById('emissionResult');
+    const totalEmissionDisplay = document.getElementById('totalEmission');
+
+    const activityDescriptions = {
+      'Livestock': 'Methane from enteric fermentation in ruminants.',
+      'Landfill': 'Emitted from anaerobic decomposition of organic waste.',
+      'Rice Cultivation': 'Generated under anaerobic conditions in flooded paddies.',
+      'Coal Mining': 'Released during the extraction and processing of coal.'
+    };
+
+    activitySelect.addEventListener('change', () => {
+      const selected = activitySelect.value;
+      activityDesc.textContent = activityDescriptions[selected] || '';
+    });
+
+    document.getElementById('methaneForm').addEventListener('input', () => {
+      calculateEmission();
+      updateProgressBar();
+    });
+
+    function calculateEmission() {
+      const methaneAmount = parseFloat(amountInput.value);
+      if (!isNaN(methaneAmount)) {
+        const co2e = methaneAmount * 27.2;
+        totalEmissionDisplay.textContent = co2e.toFixed(2);
+      }
+    }
+
+    function updateProgressBar() {
+      const inputs = document.querySelectorAll('input, select');
+      let filled = 0;
+      inputs.forEach(input => {
+        if (input.value) filled++;
+      });
+      const percent = (filled / inputs.length) * 100;
+      progressBar.style.width = percent + '%';
+    }
+
+    function showStep(stepNumber) {
+      steps.forEach((step, index) => {
+        step.classList.remove('active');
+        if (index === stepNumber - 1) {
+          step.classList.add('active');
+        }
+      });
+    }
+
+    function submitForm() {
+      calculateEmission();
+      resultBox.style.display = 'block';
+      document.getElementById('methaneForm').submit(); // Keep only if form tag has correct action & method
+
+    }
+  </script>
+</body>
+</html>

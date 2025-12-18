@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coal Project</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Basic styling for the AI results area - remove if handled in style.css */
+        #aiSearchResultDisplay {
+            width: 70%; /* Or adjust as needed */
+            margin: 30px auto; /* Center it below content */
+            padding: 20px;
+            background-color: #1f1f1f; /* Slightly different background */
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: #eee; /* Light text */
+            text-align: left; /* Align text left for readability */
+            min-height: 50px; /* Ensure it's visible even when empty */
+            line-height: 1.6; /* Improve readability */
+        }
+        #aiSearchResultDisplay strong {
+            color: #00bfa5; /* Match button color for emphasis */
+        }
+    </style>
+</head>
+<body>
+<div class="main" >
+    <div class="navbar">
+        <div class="icon" >
+            <h2 class="logo">MINE 2 ZERO</h2>
+        </div>
+        <div class="menu">
+            <ul>
+                <li><a href="aboutus.html">ABOUT</a></li>
+                <li><a href="Courses.html">SERVICES</a></li>
+                <li><a href="design.html">DESIGN</a></li>
+                <li><a href="contactus.html">CONTACT</a></li>
+                <li><a href="#">REPORTS</a></li>
+            </ul>
+        </div>
+        <div class="search">
+            <form method="GET" action="search_results.html"> 
+                <!-- MAKE SURE FILENAME IS CORRECT Input needs a 'name' attribute for the form to send its value */  -->
+                <input class="srch" type="search" id="aiSearchInput" name="query" placeholder="Type To Search" required>
+                <!-- {/* Button needs type="submit" to trigger form submission */} -->
+                <button class="btn"  type="submit">Search</button>
+                <!-- id="aiSearchButton" -->
+            </form>
+        </div>
+
+    </div>
+    <div class="content">
+        <h1>"Empowering Sustainable Mining:<br><span> Quantifying Carbon Footprints <br>for  Greener Future"</span></h1>
+        <p class="par"> Our web application is tailored for Indian coal mines, providing innovative tools to <br>accurately measure carbon emissions and
+         identify effective strategies for achieving <br>carbon neutrality. By leveraging real-time data and advanced analytics,
+          we empower<br> mining operators to make informed decisions that promote environmental sustainability<br> and compliance with regulatory standards.
+          Join us in transforming the coal mining industry<br> towards a more sustainable and responsible future.</p>
+
+         <button class="cn"><a href="joinus.html">JOIN US</a></button>
+    </div> 
+
+    <div class="form" >
+        <h2> Login Here</h2>
+        <form action="login.php" method="POST">
+        <input type="email" name="email" placeholder="Enter Email Here"  required>
+        <input type="password" name="password" placeholder="Enter Password Here">
+        <button class="btn" name="login"><a href="dashboard2.html">Login</a></button>
+
+        <p class="link">Dont have an account<br>
+        <a href="REG.HTML"> Sign up</a> here</p></a> <p class="liw">Log in with</p>
+
+        <div class="icon">
+            <a href="#"><ion-icon name="logo-facebook"></ion-icon></a>
+            <a href="#"><ion-icon name="logo-instagram"></ion-icon></a>
+            <a href="#"><ion-icon name="logo-twitter"></ion-icon></a>
+            <a href="#"><ion-icon name="logo-google"></ion-icon></a>
+            <a href="#"><ion-icon name="logo-skype"></ion-icon></a>
+        </div>
+        </form>
+    </div></div><script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+
+
+    <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Array of background image URLs (replace with your own images)
+        const backgroundImages = [
+            'coalbg.jpg',  // your current image
+            'bg2.jpg',      // your second image
+            'bg3.jpg',      // your third image
+            'bg4.jpg',
+            'bg5.jpg',       // your fourth image
+        ];
+        
+        const mainDiv = document.querySelector('.main');
+        let currentIndex = 0;
+        
+        // Preload images for smoother transitions
+        backgroundImages.forEach(img => {
+            new Image().src = img;
+        });
+        
+        function changeBackground() {
+            // Increment index, wrap around if needed
+            currentIndex = (currentIndex + 1) % backgroundImages.length;
+            
+            // Apply the new background with smooth transition
+            mainDiv.style.backgroundImage = 
+                `linear-gradient(to top, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.5) 50%), url(${backgroundImages[currentIndex]})`;
+            mainDiv.style.backgroundPosition = 'center';
+            mainDiv.style.backgroundSize = 'cover';
+        }
+        
+        // Initialize with first background
+        mainDiv.style.backgroundImage = 
+            `linear-gradient(to top, rgba(0,0,0,0.5) 50%, rgba(0,0,0,0.5) 50%), url(${backgroundImages[0]})`;
+        
+        // Add CSS transition (this can be added via JS to avoid modifying your CSS)
+        mainDiv.style.transition = 'background-image 1.5s ease-in-out';
+        
+        // Set interval to change background every 3 seconds
+        setInterval(changeBackground, 3000);
+    });
+   
+
+    // Wait for the DOM to be fully loaded
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // Get references to the HTML elements using their IDs
+        const searchInput = document.getElementById('aiSearchInput');
+        const searchButton = document.getElementById('aiSearchButton');
+        const resultBox = document.getElementById('aiSearchResultDisplay');
+
+        // Async function to call the backend API
+        async function askAI() {
+            const query = searchInput.value.trim(); // Get query and remove whitespace
+
+            if (!query) {
+                resultBox.innerHTML = `<p style="color:#aaa; font-style:italic;">Please enter a search term.</p>`;
+                return; // Stop if query is empty
+            }
+
+            // Display loading message and disable button/input
+            resultBox.innerHTML = `<p style="color:#aaa; font-style:italic;">Thinking... 🤔</p>`;
+            if (searchButton) searchButton.disabled = true;
+            if (searchInput) searchInput.disabled = true;
+
+            try {
+                // Fetch data from your Node.js backend
+                const res = await fetch("http://localhost:3000/ask", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ query }) // Send query in JSON format
+                });
+
+                // Check if the response was successful (status code 200-299)
+                if (!res.ok) {
+                    let errorMsg = `Error: ${res.status} ${res.statusText}`;
+                    try {
+                         const errorData = await res.json();
+                         errorMsg = errorData.error || errorMsg;
+                    } catch(e) { /* Ignore if response body isn't JSON */ }
+                    throw new Error(errorMsg); // Throw an error to be caught below
+                }
+
+                const data = await res.json(); // Parse the JSON response
+
+                 if (data.error) {
+                     // Handle application-specific errors sent back from the backend
+                     throw new Error(data.error);
+                 }
+
+                // Display the result - Replace newlines with <br> for HTML display
+                const formattedReply = data.reply.replace(/\n/g, '<br>');
+                resultBox.innerHTML = `<strong>AI:</strong><br>${formattedReply}`;
+
+            } catch (error) {
+                console.error("AI Search Error:", error); // Log the error to the console
+                resultBox.innerHTML = `<p style="color: #ff6666;">Something went wrong: ${error.message}</p>`; // Display error message
+            } finally {
+                // Re-enable the button and input field regardless of success or failure
+                if (searchButton) searchButton.disabled = false;
+                 if (searchInput) searchInput.disabled = false;
+            }
+        }
+
+        // Add event listener for the button click
+        if (searchButton) {
+             searchButton.addEventListener('click', askAI);
+        } else {
+             console.error("Search button with id 'aiSearchButton' not found!");
+        }
+
+
+        // Add event listener for pressing Enter in the input field
+        if (searchInput) {
+            searchInput.addEventListener('keypress', (event) => {
+                if (event.key === 'Enter') {
+                    event.preventDefault();
+                    askAI();
+                }
+            });
+        } else {
+             console.error("Search input with id 'aiSearchInput' not found!");
+        }
+
+    });
+</script>
+
+</body>
+</html>

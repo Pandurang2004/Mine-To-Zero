@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Technical Architecture - Mine 2 Zero</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #000;
+            color: #fff;
+            padding: 60px 40px;
+            line-height: 1.7;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #FFA500;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .card {
+            background-color: #111;
+            padding: 20px;
+            border-left: 5px solid #FFA500;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 165, 0, 0.1);
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+        }
+
+        .card h2 {
+            color: #FFA500;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card i {
+            color: #FFA500;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .diagram {
+            text-align: center;
+            margin: 60px auto;
+        }
+
+        .diagram img {
+            max-width: 100%;
+            border: 2px solid #FFA500;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.2);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 60px auto 0;
+            padding: 12px 24px;
+            background-color: #FFA500;
+            color: black;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .back-btn:hover {
+            background-color: #e69500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1><i class="fas fa-sitemap"></i> Technical Architecture</h1>
+
+    <div class="section">
+        <div class="card">
+            <h2><i class="fas fa-desktop"></i> Frontend</h2>
+            <ul>
+                <li><strong>React.js</strong> or <strong>Angular</strong> for dynamic and responsive UI.</li>
+                <li>Interactive visualizations with <strong>Chart.js</strong> or <strong>D3.js</strong>.</li>
+                <li>Responsive layout with CSS Grid/Flexbox and media queries.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-server"></i> Backend</h2>
+            <ul>
+                <li><strong>Node.js</strong> with <strong>Express.js</strong> for scalable APIs.</li>
+                <li><strong>PHP</strong> as an alternative backend option, especially for traditional hosting
+                    environments.</li>
+                <li>APIs to manage user data, carbon inputs, and calculations.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-database"></i> Database</h2>
+            <ul>
+                <li><strong>MongoDB</strong> (NoSQL) for flexible JSON-like data structures.</li>
+                <li><strong>PostgreSQL</strong> for relational data and complex queries.</li>
+                <li><strong>MySQL</strong> with PHP — widely supported and efficient for web apps.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-cloud-upload-alt"></i> Cloud Hosting</h2>
+            <ul>
+                <li>Deploy using <strong>AWS</strong>, <strong>Azure</strong>, or <strong>Google Cloud
+                        Platform</strong>.</li>
+                <li>Secure API endpoints and database with firewalls and access roles.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-user-lock"></i> Authentication</h2>
+            <ul>
+                <li>Secure login system using <strong>JWT (JSON Web Tokens)</strong>.</li>
+                <li>Session-based auth also possible with <strong>PHP & MySQL</strong> stack.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2><i class="fas fa-cogs"></i> Implementation Steps</h2>
+            <ul>
+                <li>Sketch wireframes & plan architecture flow.</li>
+                <li>Develop frontend UI using React/Angular with responsive design.</li>
+                <li>Build RESTful APIs with Node.js/Express or PHP.</li>
+                <li>Integrate a database system (MongoDB, PostgreSQL, or MySQL).</li>
+                <li>Add user authentication and session/token management.</li>
+                <li>Visualize carbon emission data using charts.</li>
+                <li>Test modules and deploy to cloud platform.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="diagram">
+        <h2><i class="fas fa-project-diagram"></i> Architecture Diagram</h2>
+        <img src="bg6.jpg"
+            alt="Architecture Diagram">
+    </div>
+
+    <div style="text-align: center;">
+        <a href="index.html" class="back-btn">← Back to Home</a>
+    </div>
+
+</body>
+
+</html>

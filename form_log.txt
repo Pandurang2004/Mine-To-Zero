@@ -1,0 +1,231 @@
+Array
+(
+    [electricity] => 22
+    [naturalGas] => 221221
+    [heatingOil] => 22
+    [propane] => 22
+    [vehicleType] => Two Wheelers
+    [milesDriven] => 222
+    [fuelType] => diesel
+    [transportationPreferences] => EV
+    [fuelExpenditure] => 22
+    [wasteGenerated] => 222
+    [recycling] => 2
+    [year] => 2024
+    [month] => October
+    [energyEmissions] => 11725336.04
+    [wasteProduction] => 97.77
+    [transportation] => 0.00
+    [excavation] => 24.20
+    [totalEmission] => 11725458.01
+)
+Array
+(
+    [electricity] => 212
+    [naturalGas] => 222
+    [heatingOil] => 22
+    [propane] => 2222
+    [vehicleType] => Excavator
+    [milesDriven] => 223
+    [fuelType] => petrol
+    [transportationPreferences] => EV
+    [fuelExpenditure] => 3333
+    [wasteGenerated] => 112
+    [recycling] => 22
+    [year] => 2024
+    [month] => January
+    [energyEmissions] => 24936.36
+    [wasteProduction] => 17.84
+    [transportation] => 0.00
+    [excavation] => 3666.30
+    [totalEmission] => 28620.50
+)
+Array
+(
+    [electricity] => 22
+    [naturalGas] => 22
+    [heatingOil] => 22
+    [propane] => 22
+    [vehicleType] => JCB
+    [milesDriven] => 22
+    [fuelType] => petrol
+    [transportationPreferences] => Diesel
+    [fuelExpenditure] => 32
+    [wasteGenerated] => 11
+    [recycling] => 2
+    [year] => 2024
+    [month] => May
+    [energyEmissions] => 1567.84
+    [wasteProduction] => 1.99
+    [transportation] => 0.00
+    [excavation] => 104.00
+    [totalEmission] => 1673.84
+)
+Array
+(
+    [electricity] => 112
+    [naturalGas] => 2121212
+    [heatingOil] => 222
+    [propane] => 221
+    [vehicleType] => Two Wheelers
+    [milesDriven] => 12221
+    [fuelType] => diesel
+    [transportationPreferences] => EV
+    [fuelExpenditure] => 121
+    [wasteGenerated] => 212211
+    [recycling] => 2
+    [year] => 2025
+    [month] => June
+    [energyEmissions] => 112430351.19
+    [wasteProduction] => 96319.57
+    [transportation] => 0.00
+    [excavation] => 133.10
+    [totalEmission] => 112526803.87
+)
+Array
+(
+    [electricity] => 22
+    [naturalGas] => 323332
+    [heatingOil] => 323
+    [propane] => 3222
+    [vehicleType] => Excavator
+    [milesDriven] => 122
+    [fuelType] => diesel
+    [transportationPreferences] => Petrol
+    [fuelExpenditure] => 22
+    [wasteGenerated] => 22
+    [recycling] => 25
+    [year] => 2025
+    [month] => October
+    [energyEmissions] => 17159368.28
+    [wasteProduction] => -27.51
+    [transportation] => 657.58
+    [excavation] => 352.00
+    [totalEmission] => 17160350.34
+)
+Array
+(
+    [electricity] => 22
+    [naturalGas] => 323332
+    [heatingOil] => 323
+    [propane] => 3222
+    [vehicleType] => Excavator
+    [milesDriven] => 122
+    [fuelType] => diesel
+    [transportationPreferences] => Petrol
+    [fuelExpenditure] => 22
+    [wasteGenerated] => 22
+    [recycling] => 25
+    [year] => 2025
+    [month] => November
+    [energyEmissions] => 17159368.28
+    [wasteProduction] => -27.51
+    [transportation] => 657.58
+    [excavation] => 352.00
+    [totalEmission] => 17160350.34
+)
+Array
+(
+    [electricity] => 22
+    [naturalGas] => 23222
+    [heatingOil] => 232
+    [propane] => 222
+    [vehicleType] => JCB
+    [milesDriven] => 23
+    [fuelType] => petrol
+    [transportationPreferences] => EV
+    [fuelExpenditure] => 322
+    [wasteGenerated] => 222
+    [recycling] => 2
+    [year] => 2024
+    [month] => October
+    [energyEmissions] => 1234864.00
+    [wasteProduction] => 97.77
+    [transportation] => 0.00
+    [excavation] => 354.20
+    [totalEmission] => 1235315.97
+)
+Array
+(
+    [electricity] => 22
+    [naturalGas] => 23222
+    [heatingOil] => 232
+    [propane] => 222
+    [vehicleType] => JCB
+    [milesDriven] => 23
+    [fuelType] => petrol
+    [transportationPreferences] => EV
+    [fuelExpenditure] => 322
+    [wasteGenerated] => 222
+    [recycling] => 2
+    [year] => 2024
+    [month] => October
+    [energyEmissions] => 1234864.00
+    [wasteProduction] => 97.77
+    [transportation] => 0.00
+    [excavation] => 354.20
+    [totalEmission] => 1235315.97
+)
+Array
+(
+    [electricity] => 11
+    [naturalGas] => 1212
+    [heatingOil] => 23
+    [propane] => 211
+    [vehicleType] => JCB
+    [milesDriven] => 1221
+    [fuelType] => petrol
+    [transportationPreferences] => Diesel
+    [fuelExpenditure] => 21
+    [wasteGenerated] => 22
+    [recycling] => 22
+    [year] => 2024
+    [month] => December
+    [energyEmissions] => 65734.29
+    [wasteProduction] => -23.01
+    [transportation] => 0.00
+    [excavation] => 68.25
+    [totalEmission] => 65779.53
+)
+Array
+(
+    [electricity] => 11
+    [naturalGas] => 1212
+    [heatingOil] => 23
+    [propane] => 211
+    [vehicleType] => JCB
+    [milesDriven] => 1221
+    [fuelType] => petrol
+    [transportationPreferences] => Diesel
+    [fuelExpenditure] => 21
+    [wasteGenerated] => 22
+    [recycling] => 22
+    [year] => 2024
+    [month] => December
+    [energyEmissions] => 65734.29
+    [wasteProduction] => -23.01
+    [transportation] => 0.00
+    [excavation] => 68.25
+    [totalEmission] => 65779.53
+)
+Array
+(
+    [electricity] => 56
+    [naturalGas] => 55
+    [heatingOil] => 55
+    [propane] => 55
+    [vehicleType] => Excavator
+    [milesDriven] => 22
+    [fuelType] => petrol
+    [transportationPreferences] => EV
+    [fuelExpenditure] => 22
+    [wasteGenerated] => 11
+    [recycling] => 2
+    [year] => 2024
+    [month] => October
+    [energyEmissions] => 3920.11
+    [wasteProduction] => 1.99
+    [transportation] => 0.00
+    [excavation] => 24.20
+    [totalEmission] => 3946.30
+)

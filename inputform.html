@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator</title>
+    <link rel="stylesheet" href="input.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>Carbon Footprint Calculator for Coal Mines</h1>
+        <form action="inputformconnect.php" method="POST"></form>
+            <h2>Energy Consumption</h2>
+            <label for="electricity">Monthly Electricity Usage (kWh):</label>
+            <input type="number" id="electricity" name="electricity" required>
+
+            <label for="naturalGas">Monthly Natural Gas Usage (therms):</label>
+            <input type="number" id="naturalGas" name="naturalGas" required>
+
+            <label for="heatingOil">Heating Oil/Propane Usage (gallons):</label>
+            <input type="number" id="heatingOil" name="heatingOil" required>
+
+            <label for="energySource">Type of Energy Source:</label>
+            <select id="energySource">
+                <option value="renewable" name ="energySource">Renewable</option>
+                <option value="non-renewable" name="energySource">Non-Renewable</option>
+            </select>
+
+            <h2>Transportation</h2>
+            <label for="vehicleType">Vehicle Type (Make, Model, Year):</label>
+            <input type="text" id="vehicleType" name="vehicleType">
+
+            <label for="milesDriven">Average Miles Driven per Week:</label>
+            <input type="number" id="milesDriven" name="milesDriven" required>
+
+            <label for="fuelType">Fuel Type:</label>
+            <select id="fuelType">
+                <option value="gasoline" name="fuelType">Gasoline</option>
+                <option value="diesel" name="fuelType">Diesel</option>
+                <option value="electric" name="fuelType">Electric</option>
+            </select>
+
+            <label for="publicTransport">Public Transportation Usage (trips per week):</label>
+            <input type="number" id="publicTransport"publicTransport name="publicTransport" required>
+
+            <label for="flights">Air Travel Frequency (number of flights per year):</label>
+            <input type="number" id="flights" name="flights">
+
+            <label for="flightDistance">Average Distance Traveled (miles):</label>
+            <input type="number" id="flightDistance" name="flightDistance">
+
+            <h2>Excavation Consumption</h2>
+            <label for="transportationPreferences">Transportation Preferences:</label>
+            <select id="transportationPreferences">
+                <option value="petrol vehicle" name="transportationPreferences">Petrol Based</option>
+                <option value="Diseal vehicle" name="transportationPreferences">Diseal Based</option>
+                <option value="EV vehicle" name="transportationPreferences">EV Based</option>
+            </select>
+
+            <label for="avgExpenditure">Average Fuel Expenditure Per Month</label>
+            <input type="number" id="avgExprenditure"name="avgExpenditure" required>
+            
+            <h2>Waste Production</h2>
+            <label for="wasteProduced">Waste Generated per Week (pounds):</label>
+            <input type="number" id="wasteProduced" name="wasteProduced" required>
+
+            <label for="recycling">Recycling Habits (% of waste recycled):</label>
+            <input type="number" id="recycling" name="recycling" required>
+
+            <label for="composting">Composting Practices (yes/no):</label>
+            <select id="composting">
+                <option value="yes" name="composting">Yes</option>
+                <option value="no" name="composting">No</option>
+            </select>
+
+            <button type="button" onclick="calculateCarbonFootprint()">Calculate Carbon Footprint</button>
+        </form>
+        <div id="result" class="result"></div>
+    </div>
+    <script src="script2.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,111 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #251818;
+}
+
+.container {
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+}
+.hero {
+    background: #e8491d; /* Sets the background color of the hero section to a bright red-orange. */
+    color: #ffffff; /* Sets the text color in the hero section to white. */
+    padding: 50px 0; /* Adds 50 pixels of padding to the top and bottom of the hero section. */
+    text-align: center; /* Centers the text within the hero section. */
+}
+header {
+    background-color: #222528;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.hero {
+    background: #e8491d; /* Sets the background color of the hero section to a bright red-orange. */
+    color: #ffffff; /* Sets the text color in the hero section to white. */
+    padding: 50px 0; /* Adds 50 pixels of padding to the top and bottom of the hero section. */
+    text-align: center; /* Centers the text within the hero section. */
+}
+
+.hero h2 {
+    font-size: 2.5em; /* Sets the font size of the h2 element in the hero section to 2.5 times the base font size. */
+    margin-bottom: 20px; /* Adds 20 pixels of margin below the h2 element. */
+}
+
+.hero p {
+    font-size: 1.2em; /* Sets the font size of the paragraph in the hero section to 1.2 times the base font size. */
+    margin-bottom: 30px; /* Adds 30 pixels of margin below the paragraph. */
+}
+
+.cta-button {
+    background: #35424a; /* Sets the background color of the call-to-action button to a dark grayish-blue. */
+    color: #ffffff; /* Sets the text color of the button to white. */
+    padding: 10px 20px; /* Adds 10 pixels of padding to the top and bottom, and 20 pixels to the left and right of the button. */
+    text-decoration: none; /* Removes the underline from the button text. */
+    border-radius: 5px; /* Rounds the corners of the button with a radius of 5 pixels. */
+    display: inline-block; /* Allows the button to have padding and margin applied while remaining inline. */
+}
+
+.graph-display {
+    padding: 40px 20px; /* Adds 40 pixels of padding to the top and bottom, and 20 pixels to the left and right of the graph display section. */
+    background: #f4f4f4; /* Sets the background color of the graph display section to a light gray. */
+    text-align: center; /* Centers the text within the graph display section. */
+}
+
+.graph-display h2 {
+    font-size: 2em; /* Sets the font size of the h2 element in the graph display section to 2 times the base font size. */
+    margin-bottom: 20px; /* Adds 20 pixels of margin below the h2 element. */
+}
+
+.charts {
+    display: flex; /* Uses flexbox layout to arrange child elements (graphs) in a row. */
+    justify-content: space-around; /* Distributes space evenly between the child elements. */
+    margin-bottom: 30px; /* Adds 30 pixels of margin below the charts section. */
+}
+
+.line-graph, .bar-chart {
+    background: #ffffff; /* Sets the background color of the graph containers to white. */
+    padding: 20px; /* Adds 20 pixels of padding inside each graph container. */
+    border-radius: 5px; /* Rounds the corners of each graph container with a radius of 5 pixels. */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Adds a subtle shadow effect around each graph container. */
+    width: 45%; /* Sets the width of each graph container to 45% of the parent container. */
+}
+
+.data-filters {
+    margin-top: 20px; /* Adds 20 pixels of margin above the data filters section. */
+    text-align: left; /* Aligns the text within the data filters section to the left. */
+}
+
+.data-filters label {
+    display: block; /* Displays each label as a block element, stacking them vertically. */
+    margin-bottom: 5px; /* Adds 5 pixels of margin below each label. */
+}
+
+.data-filters input, .data-filters select {
+    width: 100%; /* Sets the width of input and select elements to 100% of their parent container. */
+    padding: 10px; /* Adds 10 pixels of padding inside the input and select elements. */
+    margin-bottom: 20px; /* Adds 20 pixels of margin below each input and select element. */
+    border: 1px solid #ccc; /* Sets a light gray border around the input and select elements. */
+    border-radius: 5px; /* Rounds the corners of the input and select elements with a radius of 5 pixels. */
+}
+
+.data-filters button {
+    background: #35424a; /* Sets the background color of the button to a dark grayish-blue. */
+    color: #ffffff; /* Sets the text color of the button to white. */
+    padding: 10px 15px; /* Adds
+}

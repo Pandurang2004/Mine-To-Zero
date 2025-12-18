@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Carbon Footprint Solutions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Eco-Friendly Color Palette */
+        :root {
+            --green-dark: #2E8B57;
+            --green-light: #3CB371;
+            --white: #F5F5F5;
+            --black: #333;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background-color: var(--white);
+            color: var(--black);
+            margin: 0;
+            padding: 0;
+            background: url(contactbg.jpg);
+        }
+
+        header {
+            background: linear-gradient(rgba(6, 6, 6, 0.7), rgba(0, 0, 0, 0.7));
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold; /* Added bold for header */
+        }
+
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .team-section h2 {
+            font-weight: bold; /* Added bold for "Our Green Team" */
+        }
+
+        .team-section, .contact-form {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .team-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            width: 200px;
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .team-img {
+            border-radius: 60%;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border: 3px solid var(--green-light);
+        }
+
+        .social-links {
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--green-dark);
+            margin: 0 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: var(--green-dark);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--green-light);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--black);
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .team-container {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Get in Touch</h1>
+        <p>We're here to help you reduce your carbon footprint. Reach out for collaborations, questions, or feedback!</p>
+    </header>
+
+    <section class="team-section">
+        <h2>Our Green Team</h2>
+        <div class="team-container">
+            <!-- Team Member 1 -->
+            <div class="team-card">
+                <img src="hasan.jpg" alt="Team Member 1" class="team-img">
+                <h3>M.D Hasan Sheikh</h3>
+                <p>Carbon Analyst</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <!-- Team Member 2 -->
+            <div class="team-card">
+                <img src="pandu.jpg" alt="Team Member 2" class="team-img">
+                <h3>Pandurang Bhosale</h3>
+                <p>Sustainability Engineer</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/pandurangbh/"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/raj_bhosale01/?igsh=YWt2Y29wZ2k3aTdu#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <!-- Team Member 3 -->
+            <div class="team-card">
+                <img src="sankshep.jpg" alt="Team Member 3" class="team-img">
+                <h3>Sankshep Sambhoj</h3>
+                <p>Data Scientist</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/sankshep-sambhoj-5b6a53303?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/itzz__s_a_m_b_h_o_j?igsh=a3VvcDVrejJpdXRz"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <!-- Team Member 4 -->
+            <div class="team-card">
+                <img src="kartik.jpg" alt="Team Member 4" class="team-img">
+                <h3>Kartik Chavhan</h3>
+                <p>Outreach Coordinator</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/in/kartik-chavhan-5428502a1?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/its_kartya/?igsh=MWM4amZ2OG93dGphMg%3D%3D&utm_source=ig_contact_invite#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <!-- Team Member 5 -->
+            <div class="team-card">
+                <img src="shubham.jpg" alt="Team Member 5" class="team-img">
+                <h3>Shubham Rode</h3>
+                <p>UI/UX Designer</p>
+                <div class="social-links">
+                    <a href="https://www.linkedin.com/feed/update/urn:li:activity:7304422985212276736/"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://www.instagram.com/?hl=en"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-form">
+        <h2>Send Us a Message</h2>
+        <form id="contactForm">
+            <form action="contactform.php" method="POST">
+            <div class="form-group">
+                <input type="text" id="name" placeholder="Your Name" name="name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="email" placeholder="Your Email" name="email" required>
+            </div>
+            <div class="form-group">
+                <textarea id="message" placeholder="Your Message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2025 Mine 2 Zero. Let's build a greener future together.</p>
+    </footer>
+
+    <script>
+        // Form Validation & Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && message) {
+                alert(`Thanks, ${name}! We'll contact you soon about your carbon footprint journey.`);
+                document.getElementById('contactForm').reset();
+            } else {
+                alert("Please fill all fields!");
+            }
+        });
+    </script>
+</body>
+</html>

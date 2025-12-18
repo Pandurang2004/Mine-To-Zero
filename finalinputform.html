@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Calculator</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="finalinputform.css">
+</head>
+<body>
+    <div class="container py-5">
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h1 class="text-center mb-0">Carbon Footprint Calculator</h1>
+            </div>
+            <div class="card-body">
+                <form id="carbonFootprintForm" action="humanform.php" method="POST">
+                    <!-- Progress Bar -->
+                    <div class="progress mb-4">
+                        <div class="progress-bar" id="formProgress" role="progressbar" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Energy Consumption Section -->
+                    <div class="form-section active" id="section-energy">
+                        <h2 class="section-title">Energy Consumption</h2>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="electricity" class="form-label">Monthly Electricity Usage (kWh):</label>
+                                <input type="number" class="form-control" id="electricity" name="electricity" min="0" step="0.1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="naturalGas" class="form-label">Monthly Natural Gas Usage (therms):</label>
+                                <input type="number" class="form-control" id="naturalGas" name="naturalGas" min="0" step="0.1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="heatingOil" class="form-label">Heating Oil (gallons):</label>
+                                <input type="number" class="form-control" id="heatingOil" name="heatingOil" min="0" step="0.1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="propane" class="form-label">Propane Usage (gallons):</label>
+                                <input type="number" class="form-control" id="propane" name="propane" min="0" step="0.1" required>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-secondary" disabled>Previous</button>
+                            <button type="button" class="btn btn-primary next-section">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Transportation Section -->
+                    <div class="form-section" id="section-transport">
+                        <h2 class="section-title">Transportation</h2>
+                        <p class="text-muted mb-3">Enter details for up to 6 vehicles (minimum 1 required)</p>
+                        
+                        <!-- Vehicle 1 (Required) -->
+                        <div class="vehicle-row mb-3 p-3 border rounded">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="vehicleType1" class="form-label">Vehicle Type 1:</label>
+                                    <select class="form-select" id="vehicleType1" name="vehicleType1" required>
+                                        <option value="" selected disabled>Select vehicle type</option>
+                                        <option value="Dumper">Dumper</option>
+                                        <option value="Excavator">Excavator</option>
+                                        <option value="JCB">JCB</option>
+                                        <option value="Haul Truck">Haul Truck</option>
+                                        <option value="Belt Conveyer">Belt Conveyer</option>
+                                        <option value="Two Wheelers">Two Wheelers</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="milesDriven1" class="form-label">Average Miles Driven per Month:</label>
+                                    <input type="number" class="form-control" id="milesDriven1" name="milesDriven1" min="0" step="1" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fuelType1" class="form-label">Fuel Type:</label>
+                                    <select class="form-select" id="fuelType1" name="fuelType1" required>
+                                        <option value="" selected disabled>Select fuel type</option>
+                                        <option value="petrol">Petrol</option>
+                                        <option value="diesel">Diesel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vehicle 2 (Optional) -->
+                        <div class="vehicle-row mb-3 p-3 border rounded">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="vehicleType2" class="form-label">Vehicle Type 2:</label>
+                                    <select class="form-select" id="vehicleType2" name="vehicleType2">
+                                        <option value="" selected>None</option>
+                                        <option value="Dumper">Dumper</option>
+                                        <option value="Excavator">Excavator</option>
+                                        <option value="JCB">JCB</option>
+                                        <option value="Haul Truck">Haul Truck</option>
+                                        <option value="Belt Conveyer">Belt Conveyer</option>
+                                        <option value="Two Wheelers">Two Wheelers</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="milesDriven2" class="form-label">Average Miles Driven per Month:</label>
+                                    <input type="number" class="form-control" id="milesDriven2" name="milesDriven2" min="0" step="1" disabled>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fuelType2" class="form-label">Fuel Type:</label>
+                                    <select class="form-select" id="fuelType2" name="fuelType2" disabled>
+                                        <option value="" selected disabled>Select fuel type</option>
+                                        <option value="petrol">Petrol</option>
+                                        <option value="diesel">Diesel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vehicle 3 (Optional) -->
+                        <div class="vehicle-row mb-3 p-3 border rounded">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="vehicleType3" class="form-label">Vehicle Type 3:</label>
+                                    <select class="form-select" id="vehicleType3" name="vehicleType3">
+                                        <option value="" selected>None</option>
+                                        <option value="Dumper">Dumper</option>
+                                        <option value="Excavator">Excavator</option>
+                                        <option value="JCB">JCB</option>
+                                        <option value="Haul Truck">Haul Truck</option>
+                                        <option value="Belt Conveyer">Belt Conveyer</option>
+                                        <option value="Two Wheelers">Two Wheelers</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="milesDriven3" class="form-label">Average Miles Driven per Month:</label>
+                                    <input type="number" class="form-control" id="milesDriven3" name="milesDriven3" min="0" step="1" disabled>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fuelType3" class="form-label">Fuel Type:</label>
+                                    <select class="form-select" id="fuelType3" name="fuelType3" disabled>
+                                        <option value="" selected disabled>Select fuel type</option>
+                                        <option value="petrol">Petrol</option>
+                                        <option value="diesel">Diesel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vehicle 4 (Optional) -->
+                        <div class="vehicle-row mb-3 p-3 border rounded">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="vehicleType4" class="form-label">Vehicle Type 4:</label>
+                                    <select class="form-select" id="vehicleType4" name="vehicleType4">
+                                        <option value="" selected>None</option>
+                                        <option value="Dumper">Dumper</option>
+                                        <option value="Excavator">Excavator</option>
+                                        <option value="JCB">JCB</option>
+                                        <option value="Haul Truck">Haul Truck</option>
+                                        <option value="Belt Conveyer">Belt Conveyer</option>
+                                        <option value="Two Wheelers">Two Wheelers</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="milesDriven4" class="form-label">Average Miles Driven per Month:</label>
+                                    <input type="number" class="form-control" id="milesDriven4" name="milesDriven4" min="0" step="1" disabled>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fuelType4" class="form-label">Fuel Type:</label>
+                                    <select class="form-select" id="fuelType4" name="fuelType4" disabled>
+                                        <option value="" selected disabled>Select fuel type</option>
+                                        <option value="petrol">Petrol</option>
+                                        <option value="diesel">Diesel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vehicle 5 (Optional) -->
+                        <div class="vehicle-row mb-3 p-3 border rounded">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="vehicleType5" class="form-label">Vehicle Type 5:</label>
+                                    <select class="form-select" id="vehicleType5" name="vehicleType5">
+                                        <option value="" selected>None</option>
+                                        <option value="Dumper">Dumper</option>
+                                        <option value="Excavator">Excavator</option>
+                                        <option value="JCB">JCB</option>
+                                        <option value="Haul Truck">Haul Truck</option>
+                                        <option value="Belt Conveyer">Belt Conveyer</option>
+                                        <option value="Two Wheelers">Two Wheelers</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="milesDriven5" class="form-label">Average Miles Driven per Month:</label>
+                                    <input type="number" class="form-control" id="milesDriven5" name="milesDriven5" min="0" step="1" disabled>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fuelType5" class="form-label">Fuel Type:</label>
+                                    <select class="form-select" id="fuelType5" name="fuelType5" disabled>
+                                        <option value="" selected disabled>Select fuel type</option>
+                                        <option value="petrol">Petrol</option>
+                                        <option value="diesel">Diesel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Vehicle 6 (Optional) -->
+                        <div class="vehicle-row mb-3 p-3 border rounded">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="vehicleType6" class="form-label">Vehicle Type 6:</label>
+                                    <select class="form-select" id="vehicleType6" name="vehicleType6">
+                                        <option value="" selected>None</option>
+                                        <option value="Dumper">Dumper</option>
+                                        <option value="Excavator">Excavator</option>
+                                        <option value="JCB">JCB</option>
+                                        <option value="Haul Truck">Haul Truck</option>
+                                        <option value="Belt Conveyer">Belt Conveyer</option>
+                                        <option value="Two Wheelers">Two Wheelers</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="milesDriven6" class="form-label">Average Miles Driven per Month:</label>
+                                    <input type="number" class="form-control" id="milesDriven6" name="milesDriven6" min="0" step="1" disabled>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fuelType6" class="form-label">Fuel Type:</label>
+                                    <select class="form-select" id="fuelType6" name="fuelType6" disabled>
+                                        <option value="" selected disabled>Select fuel type</option>
+                                        <option value="petrol">Petrol</option>
+                                        <option value="diesel">Diesel</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-secondary prev-section">Previous</button>
+                            <button type="button" class="btn btn-primary next-section">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Excavation Section -->
+                    <div class="form-section" id="section-excavation">
+                        <h2 class="section-title">Excavation Consumption</h2>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="transportationPreferences" class="form-label">Transportation Preferences</label>
+                                <select class="form-select" id="transportationPreferences" name="transportationPreferences" required>
+                                    <option value="" selected disabled>Select preference</option>
+                                    <option value="Petrol">Petrol</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="EV">Electric Vehicle</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="fuelExpenditure" class="form-label">Average Hour Usage per Month:</label>
+                                <input type="number" class="form-control" id="fuelExpenditure" name="fuelExpenditure" min="0" step="1" required>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-secondary prev-section">Previous</button>
+                            <button type="button" class="btn btn-primary next-section">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Waste Section -->
+                    <div class="form-section" id="section-waste">
+                        <h2 class="section-title">Waste Production</h2>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="wasteGenerated" class="form-label">Waste Generated per Week (lbs):</label>
+                                <input type="number" class="form-control" id="wasteGenerated" name="wasteGenerated" min="0" step="0.1" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="recycling" class="form-label">Percentage of Waste Recycled:</label>
+                                <input type="number" class="form-control" id="recycling" name="recycling" min="0" max="100" required>
+                                <div class="form-text">Enter a value between 0 and 100</div>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-secondary prev-section">Previous</button>
+                            <button type="button" class="btn btn-primary next-section">Next</button>
+                        </div>
+                    </div>
+
+                    <!-- Timeframe Section -->
+                    <div class="form-section" id="section-timeframe">
+                        <h2 class="section-title">Timeframe</h2>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="year" class="form-label">Year:</label>
+                                <input type="number" class="form-control" id="year" name="year" min="2000" max="2100" value="<?php echo date('Y'); ?>" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="month" class="form-label">Month:</label>
+                                <select class="form-select" id="month" name="month" required>
+                                    <option value="" selected disabled>Select month</option>
+                                    <option value="January">January</option>
+                                    <option value="February">February</option>
+                                    <option value="March">March</option>
+                                    <option value="April">April</option>
+                                    <option value="May">May</option>
+                                    <option value="June">June</option>
+                                    <option value="July">July</option>
+                                    <option value="August">August</option>
+                                    <option value="September">September</option>
+                                    <option value="October">October</option>
+                                    <option value="November">November</option>
+                                    <option value="December">December</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-secondary prev-section">Previous</button>
+                            <button type="button" class="btn btn-primary" id="calculateBtn">Calculate</button>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="form-section" id="section-results">
+                        <h2 class="section-title">Your Carbon Footprint Results</h2>
+                        <div class="results-container">
+                            <div class="result-category">
+                                <h3>Energy Emissions</h3>
+                                <div class="progress">
+                                    <div class="progress-bar bg-danger" id="energyProgress" role="progressbar"></div>
+                                </div>
+                                <div class="result-value" id="energyResult">0 kg CO₂</div>
+                            </div>
+                            
+                            <div class="result-category">
+                                <h3>Transportation Emissions</h3>
+                                <div class="progress">
+                                    <div class="progress-bar bg-warning" id="transportProgress" role="progressbar"></div>
+                                </div>
+                                <div class="result-value" id="transportResult">0 kg CO₂</div>
+                            </div>
+                            
+                            <div class="result-category">
+                                <h3>Excavation Emissions</h3>
+                                <div class="progress">
+                                    <div class="progress-bar bg-info" id="excavationProgress" role="progressbar"></div>
+                                </div>
+                                <div class="result-value" id="excavationResult">0 kg CO₂</div>
+                            </div>
+                            
+                            <div class="result-category">
+                                <h3>Waste Production</h3>
+                                <div class="progress">
+                                    <div class="progress-bar bg-success" id="wasteProgress" role="progressbar"></div>
+                                </div>
+                                <div class="result-value" id="wasteResult">0 kg CO₂</div>
+                            </div>
+                            
+                            <div class="total-emission mt-4">
+                                <h3>Total Carbon Footprint</h3>
+                                <div class="total-value" id="totalResult">0 kg CO₂</div>
+                                <div class="comparison-text" id="comparisonText"></div>
+                            </div>
+                        </div>
+
+                        <!-- Hidden fields for form submission -->
+                        <input type="hidden" name="energyEmissions" id="energyEmissions">
+                        <input type="hidden" name="wasteProduction" id="wasteProduction">
+                        <input type="hidden" name="transportation" id="transportation"> 
+                        <input type="hidden" name="excavation" id="excavation">
+                        <input type="hidden" name="totalEmission" id="totalEmission">
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="button" class="btn btn-secondary prev-section">Previous</button>
+                            <button type="button"  id="explorePathwaysBtn" class="btn btn-primary">Explore Pathways to Neutrality</button>
+                            <button type="submit" class="btn btn-success">Submit Results</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="finalinputform.js"></script>
+    <script>
+        // Enable/disable vehicle inputs based on selection
+        document.addEventListener('DOMContentLoaded', function() {
+            for (let i = 2; i <= 6; i++) {
+                const vehicleSelect = document.getElementById(`vehicleType${i}`);
+                const milesInput = document.getElementById(`milesDriven${i}`);
+                const fuelSelect = document.getElementById(`fuelType${i}`);
+                
+                vehicleSelect.addEventListener('change', function() {
+                    if (this.value) {
+                        milesInput.disabled = false;
+                        fuelSelect.disabled = false;
+                        milesInput.required = true;
+                        fuelSelect.required = true;
+                    } else {
+                        milesInput.disabled = true;
+                        fuelSelect.disabled = true;
+                        milesInput.required = false;
+                        fuelSelect.required = false;
+                        milesInput.value = '';
+                        fuelSelect.value = '';
+                    }
+                });
+            }
+            // Add event listener for the explore pathways button
+            document.getElementById('explorePathwaysBtn').addEventListener('click', function() {
+                // Store the results in localStorage to pass to the exploration page
+                localStorage.setItem('carbonFootprintData', JSON.stringify({
+                    energyEmissions: document.getElementById('energyEmissions').value,
+                    transportation: document.getElementById('transportation').value,
+                    excavation: document.getElementById('excavation').value,
+                    wasteProduction: document.getElementById('wasteProduction').value,
+                    totalEmission: document.getElementById('totalEmission').value
+                }));
+                
+                // Redirect to exploration page
+                window.location.href = 'exploration.html';
+            });
+        });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+2025-04-20 22:23:34 - Form submitted
+POST data: Array
+(
+    [electricity] => 22
+    [naturalGas] => 2222
+    [heatingOil] => 2222
+    [propane] => 22
+    [vehicleType] => Array
+        (
+            [0] => Dumper
+            [1] => Excavator
+            [2] => JCB
+        )
+
+    [milesDriven] => 123
+    [fuelType] => diesel
+    [vehicleCount] => 3
+    [transportationPreferences] => EV
+    [fuelExpenditure] => 2323
+    [wasteGenerated] => 12
+    [recycling] => 22
+    [year] => 2026
+    [month] => April
+    [energyEmissions] => 144578.84
+    [wasteProduction] => -27.55
+    [transportation] => 178.35
+    [excavation] => 2555.30
+    [totalEmission] => 147284.94
+)
+
+Processed values:
+Array
+(
+    [electricity] => 22
+    [vehicleTypeString] => Dumper, Excavator, JCB
+    [vehicleCount] => 3
+)
+
+SQL: INSERT INTO registration2 (
+            electricity, naturalGas, heatingOil, propane, 
+            vehicleType, milesDriven, fuelType, vehicleCount,
+            transportationPreferences, fuelExpenditure, 
+            wasteGenerated, recycling, year, month, 
+            energyEmissions, wasteProduction, transportation, 
+            excavation, totalEmission
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Insert successful
+2025-04-20 22:28:28 - Form submitted
+POST data: Array
+(
+    [electricity] => 22
+    [naturalGas] => 222
+    [heatingOil] => 333
+    [propane] => 22
+    [vehicleType] => Array
+        (
+            [0] => Dumper
+        )
+
+    [milesDriven] => 333
+    [fuelType] => petrol
+    [vehicleCount] => 1
+    [transportationPreferences] => Petrol
+    [fuelExpenditure] => 222
+    [wasteGenerated] => 2222
+    [recycling] => 22
+    [year] => 2026
+    [month] => April
+    [energyEmissions] => 15901.29
+    [wasteProduction] => 975.57
+    [transportation] => 0.00
+    [excavation] => 3552.00
+    [totalEmission] => 20428.85
+)
+
+Processed values:
+Array
+(
+    [electricity] => 22
+    [vehicleTypeString] => Dumper
+    [vehicleCount] => 1
+)
+
+SQL: INSERT INTO registration2 (
+            electricity, naturalGas, heatingOil, propane, 
+            vehicleType, milesDriven, fuelType, vehicleCount,
+            transportationPreferences, fuelExpenditure, 
+            wasteGenerated, recycling, year, month, 
+            energyEmissions, wasteProduction, transportation, 
+            excavation, totalEmission
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Insert successful
+2025-04-20 22:34:53 - Form submitted
+POST data: Array
+(
+    [electricity] => 11
+    [naturalGas] => 22
+    [heatingOil] => 12
+    [propane] => 221
+    [vehicleType] => Haul Truck
+    [milesDriven] => 666
+    [fuelType] => petrol
+    [transportationPreferences] => Petrol
+    [fuelExpenditure] => 666
+    [wasteGenerated] => 55
+    [recycling] => 22
+    [year] => 2026
+    [month] => August
+    [energyEmissions] => 2588.66
+    [wasteProduction] => -8.04
+    [transportation] => 0.00
+    [excavation] => 10656.00
+    [totalEmission] => 13236.63
+)
+
+Processed values:
+Array
+(
+    [electricity] => 11
+    [vehicleTypeString] => 
+    [vehicleCount] => 1
+)
+
+SQL: INSERT INTO registration2 (
+            electricity, naturalGas, heatingOil, propane, 
+            vehicleType, milesDriven, fuelType, vehicleCount,
+            transportationPreferences, fuelExpenditure, 
+            wasteGenerated, recycling, year, month, 
+            energyEmissions, wasteProduction, transportation, 
+            excavation, totalEmission
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+Error: Unknown column 'vehicleCount' in 'field list'

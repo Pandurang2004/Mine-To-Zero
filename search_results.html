@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results - Mine 2 Zero</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Basic styles for results page - adapt as needed */
+        body {
+            background-color: #121212;
+            font-family: Arial, sans-serif;
+            color: white;
+            padding: 40px;
+        }
+        .results-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #1e1e1e;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: left;
+            border: 1px solid gold;
+        }
+        .results-container h1 {
+            color: #00bfa5;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+            word-wrap: break-word; /* Wrap long queries */
+        }
+         #aiAnswer {
+             line-height: 1.7;
+             margin-top: 20px;
+             white-space: pre-wrap; /* Preserve whitespace/newlines from AI */
+         }
+        .status-message {
+            color: #aaa;
+            font-style: italic;
+        }
+        .back-button {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 18px;
+            background-color: #00bfa5;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none; /* If using <a> tag */
+            font-size: 1em;
+            transition: all 1s;
+        }
+        .back-button:hover{
+            color: black;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="results-container">
+        <h1>Search Results for: "<span id="searchQueryDisplay">...</span>"</h1>
+        <div id="aiAnswer">
+            <p class="status-message">Loading answer...</p>
+        </div>
+
+        <button class="back-button" onclick="history.back()">Go Back</button>
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const queryDisplay = document.getElementById('searchQueryDisplay');
+            const answerBox = document.getElementById('aiAnswer');
+            const statusMessage = answerBox.querySelector('.status-message'); // Get the loading message element
+
+            // Get the search query from the URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('query'); // 'query' should match the 'name' attribute in your form input
+
+            if (query) {
+                queryDisplay.textContent = query; // Show what was searched for
+                fetchAnswer(query); // Fetch the answer from the backend
+            } else {
+                queryDisplay.textContent = "No query provided";
+                answerBox.innerHTML = `<p class="status-message" style="color: #ff6666;">No search term found in the URL.</p>`;
+            }
+
+            // Function to fetch answer from backend
+            async function fetchAnswer(searchQuery) {
+                try {
+                    const res = await fetch("http://localhost:3000/ask", { // Calls your Node.js backend
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ query: searchQuery }) // Send the query from URL
+                    });
+
+                    if (!res.ok) {
+                         let errorMsg = `Error: ${res.status} ${res.statusText}`;
+                         try {
+                             const errorData = await res.json();
+                             errorMsg = errorData.error || errorMsg;
+                         } catch(e) { /* Ignore */ }
+                        throw new Error(errorMsg);
+                    }
+
+                    const data = await res.json();
+
+                    if (data.error) {
+                        throw new Error(data.error);
+                    }
+
+                    // Display the AI's reply - preserving line breaks
+                    answerBox.textContent = data.reply; // Using textContent is safer
+
+                } catch (error) {
+                    console.error("Failed to fetch AI answer:", error);
+                    answerBox.innerHTML = `<p class="status-message" style="color: #ff6666;">Failed to load answer: ${error.message}</p>`;
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
+

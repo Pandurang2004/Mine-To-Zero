@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carbon Footprint Pathway Explorer</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.css">
+    <style>
+        :root {
+            --primary-green: #2E8B57;
+            --secondary-green: #3CB371;
+            --light-green: #E8F5E9;
+            --dark-gray: #333;
+            --medium-gray: #666;
+            --light-gray: #f5f5f5;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #5a6d5b;
+            color: var(--dark-gray);
+            line-height: 1.6;
+        }
+        
+        .header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1466629437334-b4f6603563c5');
+            background-size: cover;
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border: none;
+        }
+        
+        .card-header {
+            background-color: var(--primary-green);
+            color: white;
+            font-weight: bold;
+            border-radius: 10px 10px 0 0 !important;
+        }
+        
+        .pathway-card {
+            border-left: 5px solid var(--secondary-green);
+            transition: transform 0.3s;
+        }
+        
+        .pathway-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .progress {
+            height: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .impact-meter {
+            height: 300px;
+            position: relative;
+        }
+        
+        .recommendation-badge {
+            background-color: var(--secondary-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--secondary-green);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary-green);
+            border: 3px solid var(--secondary-green);
+        }
+        
+        .savings-card {
+            background-color: var(--light-green);
+            border-left: 5px solid var(--primary-green);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-bottom: 2rem;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            border: 0.25em solid currentColor;
+            border-right-color: transparent;
+            border-radius: 50%;
+            animation: spinner-border 0.75s linear infinite;
+        }
+        
+        @keyframes spinner-border {
+            to { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold mb-3">Carbon Footprint Pathway Explorer</h1>
+            <p class="lead">Discover personalized pathways to reduce your environmental impact and achieve carbon neutrality</p>
+        </div>
+    </header>
+
+    <div class="container py-4">
+        <!-- Loading Indicator -->
+        <div id="loadingIndicator" class="text-center py-5">
+            <div class="loading-spinner text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-3">Loading your carbon footprint data...</p>
+        </div>
+
+        <!-- Results Summary Section (initially hidden) -->
+        <div id="contentContainer" style="display: none;">
+            <div class="row mb-4">
+                <div class="col-md-8 mx-auto">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="h4 mb-0">Your Carbon Footprint Summary</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="chart-container">
+                                        <canvas id="emissionsChart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="h5">Total Annual Emissions</h3>
+                                    <h2 class="display-5 text-primary fw-bold" id="totalEmissions">0 kg CO₂</h2>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Compared to average:</label>
+                                        <div class="progress">
+                                            <div class="progress-bar bg-danger" id="userProgress" role="progressbar" style="width: 0%"></div>
+                                            <div class="progress-bar bg-success" id="avgProgress" role="progressbar" style="width: 100%"></div>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <small id="userEmissionText">You (0t)</small>
+                                            <small>Average (9.2t)</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="alert alert-info">
+                                        <strong>Your impact:</strong> <span id="impactComparison">Loading comparison data...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pathway Exploration Sections -->
+            <div class="row">
+                <!-- Energy Consumption Pathway -->
+                <div class="col-lg-6">
+                    <div class="card pathway-card mb-4">
+                        <div class="card-header">
+                            <h2 class="h4 mb-0">Energy Consumption Pathway</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h3 class="h5">Current Energy Emissions</h3>
+                                <p class="display-6 text-danger" id="energyEmissions">0 kg CO₂</p>
+                                <div class="chart-container">
+                                    <canvas id="energyChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <h3 class="h5 mt-4">Recommended Actions</h3>
+                            <div class="mb-3">
+                                <span class="recommendation-badge">High Impact</span>
+                                <span class="recommendation-badge">Cost Effective</span>
+                            </div>
+                            
+                            <div class="timeline" id="energyTimeline">
+                                <!-- Will be populated based on emission level -->
+                            </div>
+                            
+                            <div class="card savings-card">
+                                <div class="card-body">
+                                    <h4 class="h5">Total Potential Savings</h4>
+                                    <p class="display-6 text-success" id="energyTotalSavings">0 kg CO₂/year</p>
+                                    <p id="energyReductionPercent">0% reduction in energy-related emissions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transportation Pathway -->
+                <div class="col-lg-6">
+                    <div class="card pathway-card mb-4">
+                        <div class="card-header">
+                            <h2 class="h4 mb-0">Transportation Pathway</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h3 class="h5">Current Transportation Emissions</h3>
+                                <p class="display-6 text-warning" id="transportEmissions">0 kg CO₂</p>
+                                <div class="chart-container">
+                                    <canvas id="transportChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <h3 class="h5 mt-4">Recommended Actions</h3>
+                            <div class="mb-3">
+                                <span class="recommendation-badge">Medium Impact</span>
+                                <span class="recommendation-badge">Lifestyle Change</span>
+                            </div>
+                            
+                            <div class="timeline" id="transportTimeline">
+                                <!-- Will be populated based on emission level -->
+                            </div>
+                            
+                            <div class="card savings-card">
+                                <div class="card-body">
+                                    <h4 class="h5">Total Potential Savings</h4>
+                                    <p class="display-6 text-success" id="transportTotalSavings">0 kg CO₂/year</p>
+                                    <p id="transportReductionPercent">0% reduction in transportation emissions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Excavation Pathway -->
+                <div class="col-lg-6">
+                    <div class="card pathway-card mb-4">
+                        <div class="card-header">
+                            <h2 class="h4 mb-0">Excavation Pathway</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h3 class="h5">Current Excavation Emissions</h3>
+                                <p class="display-6 text-info" id="excavationEmissions">0 kg CO₂</p>
+                                <div class="chart-container">
+                                    <canvas id="excavationChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <h3 class="h5 mt-4">Recommended Actions</h3>
+                            <div class="mb-3">
+                                <span class="recommendation-badge">High Impact</span>
+                                <span class="recommendation-badge">Operational Efficiency</span>
+                            </div>
+                            
+                            <div class="timeline" id="excavationTimeline">
+                                <!-- Will be populated based on emission level -->
+                            </div>
+                            
+                            <div class="card savings-card">
+                                <div class="card-body">
+                                    <h4 class="h5">Total Potential Savings</h4>
+                                    <p class="display-6 text-success" id="excavationTotalSavings">0 kg CO₂/year</p>
+                                    <p id="excavationReductionPercent">0% reduction in excavation emissions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Waste Reduction Pathway -->
+                <div class="col-lg-6">
+                    <div class="card pathway-card mb-4">
+                        <div class="card-header">
+                            <h2 class="h4 mb-0">Waste Reduction Pathway</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h3 class="h5">Current Waste Emissions</h3>
+                                <p class="display-6 text-success" id="wasteEmissions">0 kg CO₂</p>
+                                <div class="chart-container">
+                                    <canvas id="wasteChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <h3 class="h5 mt-4">Recommended Actions</h3>
+                            <div class="mb-3">
+                                <span class="recommendation-badge">Low Impact</span>
+                                <span class="recommendation-badge">Easy Wins</span>
+                            </div>
+                            
+                            <div class="timeline" id="wasteTimeline">
+                                <!-- Will be populated based on emission level -->
+                            </div>
+                            
+                            <div class="card savings-card">
+                                <div class="card-body">
+                                    <h4 class="h5">Total Potential Savings</h4>
+                                    <p class="display-6 text-success" id="wasteTotalSavings">0 kg CO₂/year</p>
+                                    <p id="wasteReductionPercent">0% reduction in waste emissions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carbon Neutrality Plan -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mb-4">
+                        <div class="card-header bg-primary text-white">
+                            <h2 class="h4 mb-0">Your Path to Carbon Neutrality</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <h3 class="h5">Projected Emissions Reduction</h3>
+                                    <div class="chart-container">
+                                        <canvas id="reductionChart"></canvas>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <h3 class="h5">Timeline to Neutrality</h3>
+                                    <div class="table-responsive">
+                                        <table class="table">
+                                            <thead>
+                                                <tr>
+                                                    <th>Year</th>
+                                                    <th>Projected Emissions</th>
+                                                    <th>Reduction</th>
+                                                    <th>Key Actions</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody id="timelineBody">
+                                                <!-- Will be populated by JavaScript -->
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4">
+                                <h3 class="h5">Offsetting Remaining Emissions</h3>
+                                <p>For emissions that cannot be eliminated through reduction, consider these offset options:</p>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h4 class="h6">Renewable Energy Credits</h4>
+                                                <p>Support wind and solar projects</p>
+                                                <p class="text-success">$15/ton CO₂</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h4 class="h6">Reforestation Projects</h4>
+                                                <p>Plant trees to sequester carbon</p>
+                                                <p class="text-success">$20/ton CO₂</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="card h-100">
+                                            <div class="card-body">
+                                                <h4 class="h6">Carbon Capture Technology</h4>
+                                                <p>Direct air capture solutions</p>
+                                                <p class="text-success">$50/ton CO₂</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Plan Download -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body text-center">
+                            <h2 class="h4 mb-3">Ready to Take Action?</h2>
+                            <p class="lead mb-4">Download your personalized Carbon Reduction Action Plan</p>
+                            <button class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-download me-2"></i>Download PDF
+                            </button>
+                          <!-- <button class="btn btn-outline-secondary btn-lg">
+                                <i class="fas fa-envelope me-2"></i>Email Me the Plan
+                            </button>-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h3>MINE 2 ZERO</h3>
+                    <p>Helping businesses and individuals achieve carbon neutrality through data-driven solutions.</p>
+                </div>
+                <div class="col-md-3">
+                    <h4>Resources</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="finalinputform.html" class="text-white">Carbon Calculators</a></li>
+                        <li><a href="exploration.html" class="text-white">Reduction Strategies</a></li>
+                        <li><a href="" class="text-white">Offset Projects</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4>Contact</h4>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-envelope me-2"></i> info@carbonfootprint.com</li>
+                        <li><i class="fas fa-phone me-2"></i> 8329089524</li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p class="mb-0">© MINE 2 ZERO. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.1/dist/chart.min.js"></script>
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <script>
+        // Global variables to store the emissions data
+        let emissionsData = {
+            energy: 0,
+            transport: 0,
+            excavation: 0,
+            waste: 0,
+            total: 0
+        };
+
+        // Fetch data from server when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            fetch('fetch_data.php')
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Network response was not ok');
+                    }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.status === 'success') {
+                        // Store the data globally
+                        emissionsData.energy = parseFloat(data.data.energyEmissions);
+                        emissionsData.transport = parseFloat(data.data.transportation);
+                        emissionsData.excavation = parseFloat(data.data.excavation);
+                        emissionsData.waste = parseFloat(data.data.wasteProduction);
+                        emissionsData.total = parseFloat(data.data.totalEmission);
+                        
+                        // Hide loading indicator and show content
+                        document.getElementById('loadingIndicator').style.display = 'none';
+                        document.getElementById('contentContainer').style.display = 'block';
+                        
+                        // Update the UI with the fetched data
+                        updateUIWithData();
+                        initializeCharts();
+                    } else {
+                        throw new Error(data.message || 'Unknown error occurred');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    // Use default values if fetch fails
+                    useDefaultValues();
+                });
+        });
+
+        function useDefaultValues() {
+            // Default values if data fetch fails
+            emissionsData = {
+                energy: 5200,
+                transport: 4800,
+                excavation: 1850,
+                waste: 600,
+                total: 12450
+            };
+            
+            // Hide loading indicator and show content
+            document.getElementById('loadingIndicator').style.display = 'none';
+            document.getElementById('contentContainer').style.display = 'block';
+            
+            updateUIWithData();
+            initializeCharts();
+        }
+
+        function updateUIWithData() {
+            // Update displayed values
+            document.getElementById('totalEmissions').textContent = emissionsData.total.toLocaleString() + ' kg CO₂';
+            document.getElementById('energyEmissions').textContent = emissionsData.energy.toLocaleString() + ' kg CO₂';
+            document.getElementById('transportEmissions').textContent = emissionsData.transport.toLocaleString() + ' kg CO₂';
+            document.getElementById('excavationEmissions').textContent = emissionsData.excavation.toLocaleString() + ' kg CO₂';
+            document.getElementById('wasteEmissions').textContent = emissionsData.waste.toLocaleString() + ' kg CO₂';
+            
+            // Update comparison progress bar
+            const averageEmission = 9200; // 9.2 tons in kg
+            const userPercentage = Math.min(100, Math.round((emissionsData.total / averageEmission) * 100));
+            document.getElementById('userProgress').style.width = `${userPercentage}%`;
+            document.getElementById('avgProgress').style.width = `${100 - userPercentage}%`;
+            document.getElementById('userEmissionText').textContent = `You (${(emissionsData.total/1000).toFixed(1)}t)`;
+            
+            // Update impact comparison text
+            const coalEquivalent = (emissionsData.total / 2).toLocaleString();
+            const milesEquivalent = (emissionsData.total * 2.5).toLocaleString();
+            document.getElementById('impactComparison').textContent = 
+                `Equivalent to burning ${coalEquivalent} kg of coal or driving ${milesEquivalent} miles in an average gasoline car.`;
+            
+            // Calculate and display savings recommendations based on emission level
+            updateSavingsRecommendations();
+            
+            // Update timeline
+            updateTimeline();
+        }
+
+        function updateSavingsRecommendations() {
+            // Determine emission level
+            let emissionLevel = 'low';
+            if (emissionsData.total > 100000) {
+                emissionLevel = 'high';
+            } else if (emissionsData.total > 50000) {
+                emissionLevel = 'medium';
+            }
+            
+            // Update pathways based on emission level
+            updateEnergyPathway(emissionLevel);
+            updateTransportPathway(emissionLevel);
+            updateExcavationPathway(emissionLevel);
+            updateWastePathway(emissionLevel);
+        }
+
+        function updateEnergyPathway(emissionLevel) {
+            const timeline = document.getElementById('energyTimeline');
+            timeline.innerHTML = '';
+            
+            let energySaving1, energySaving2, energySaving3;
+            
+            if (emissionLevel === 'high') {
+                // High emissions (>100,000 kg)
+                energySaving1 = Math.round(emissionsData.energy * 0.60); // 60% for renewable energy
+                energySaving2 = Math.round(emissionsData.energy * 0.25); // 25% for insulation
+                energySaving3 = Math.round(emissionsData.energy * 0.10); // 10% for appliances
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Industrial-Scale Renewable Transition',
+                    energySaving1,
+                    'Install on-site solar/wind farms, purchase renewable energy credits, implement energy storage solutions'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Comprehensive Energy Efficiency',
+                    energySaving2,
+                    'Conduct energy audits, upgrade all lighting to LED, optimize HVAC systems, implement smart controls'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Electrification of Processes',
+                    energySaving3,
+                    'Replace fossil-fuel equipment with electric alternatives, implement heat recovery systems'
+                ));
+                
+            } else if (emissionLevel === 'medium') {
+                // Medium emissions (50,000-100,000 kg)
+                energySaving1 = Math.round(emissionsData.energy * 0.55); // 55% for renewable energy
+                energySaving2 = Math.round(emissionsData.energy * 0.25); // 25% for insulation
+                energySaving3 = Math.round(emissionsData.energy * 0.15); // 15% for appliances
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Renewable Energy Adoption',
+                    energySaving1,
+                    'Install solar panels, switch to green energy provider, consider microgrid solutions'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Energy Efficiency Measures',
+                    energySaving2,
+                    'Improve building insulation, upgrade to energy-efficient equipment, implement energy monitoring'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Equipment Upgrades',
+                    energySaving3,
+                    'Replace old machinery with energy-efficient models, implement power management systems'
+                ));
+                
+            } else {
+                // Low emissions (<50,000 kg)
+                energySaving1 = Math.round(emissionsData.energy * 0.50); // 50% for renewable energy
+                energySaving2 = Math.round(emissionsData.energy * 0.25); // 25% for insulation
+                energySaving3 = Math.round(emissionsData.energy * 0.15); // 15% for appliances
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Switch to Renewable Energy',
+                    energySaving1,
+                    'Install solar panels, switch to green energy provider, consider community solar options'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Improve Energy Efficiency',
+                    energySaving2,
+                    'Add insulation, seal windows and doors, consider smart thermostat'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Upgrade to Energy Star Appliances',
+                    energySaving3,
+                    'Replace refrigerator, replace HVAC system when needed, use LED lighting'
+                ));
+            }
+            
+            const energyTotalSavings = energySaving1 + energySaving2 + energySaving3;
+            const energyReductionPercent = Math.round((energyTotalSavings / emissionsData.energy) * 100);
+            
+            document.getElementById('energyTotalSavings').textContent = energyTotalSavings.toLocaleString() + ' kg CO₂/year';
+            document.getElementById('energyReductionPercent').textContent = energyReductionPercent + '% reduction in energy-related emissions';
+        }
+
+        function updateTransportPathway(emissionLevel) {
+            const timeline = document.getElementById('transportTimeline');
+            timeline.innerHTML = '';
+            
+            let transportSaving1, transportSaving2, transportSaving3;
+            
+            if (emissionLevel === 'high') {
+                // High emissions (>100,000 kg)
+                transportSaving1 = Math.round(emissionsData.transport * 0.70); // 70% for fleet transition
+                transportSaving2 = Math.round(emissionsData.transport * 0.20); // 20% for logistics
+                transportSaving3 = Math.round(emissionsData.transport * 0.10); // 10% for behavior
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Fleet Electrification Program',
+                    transportSaving1,
+                    'Transition entire vehicle fleet to electric/hybrid, install charging infrastructure'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Logistics Optimization',
+                    transportSaving2,
+                    'Route optimization software, load consolidation, intermodal transport solutions'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Driver Training Programs',
+                    transportSaving3,
+                    'Eco-driving training, idle reduction policies, fuel-efficient driving techniques'
+                ));
+                
+            } else if (emissionLevel === 'medium') {
+                // Medium emissions (50,000-100,000 kg)
+                transportSaving1 = Math.round(emissionsData.transport * 0.65); // 65% for EV transition
+                transportSaving2 = Math.round(emissionsData.transport * 0.20); // 20% for driving habits
+                transportSaving3 = Math.round(emissionsData.transport * 0.15); // 15% for public transit
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Transition to Electric Vehicles',
+                    transportSaving1,
+                    'Replace key vehicles with EVs, install charging stations, train staff on EV use'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Improve Driving Practices',
+                    transportSaving2,
+                    'Implement eco-driving policies, regular vehicle maintenance, tire pressure monitoring'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Alternative Transport Options',
+                    transportSaving3,
+                    'Encourage carpooling, provide transit passes, implement telework options'
+                ));
+                
+            } else {
+                // Low emissions (<50,000 kg)
+                transportSaving1 = Math.round(emissionsData.transport * 0.60); // 60% for EV transition
+                transportSaving2 = Math.round(emissionsData.transport * 0.20); // 20% for driving habits
+                transportSaving3 = Math.round(emissionsData.transport * 0.15); // 15% for public transit
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Transition to Electric Vehicle',
+                    transportSaving1,
+                    'Consider EV options in your price range, research tax incentives, plan charging station'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Improve Driving Habits',
+                    transportSaving2,
+                    'Reduce aggressive acceleration/braking, maintain proper tire pressure, combine trips'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Increase Use of Public Transit',
+                    transportSaving3,
+                    'Identify viable transit routes, consider bike commuting, explore carpool options'
+                ));
+            }
+            
+            const transportTotalSavings = transportSaving1 + transportSaving2 + transportSaving3;
+            const transportReductionPercent = Math.round((transportTotalSavings / emissionsData.transport) * 100);
+            
+            document.getElementById('transportTotalSavings').textContent = transportTotalSavings.toLocaleString() + ' kg CO₂/year';
+            document.getElementById('transportReductionPercent').textContent = transportReductionPercent + '% reduction in transportation emissions';
+        }
+
+        function updateExcavationPathway(emissionLevel) {
+            const timeline = document.getElementById('excavationTimeline');
+            timeline.innerHTML = '';
+            
+            let excavationSaving1, excavationSaving2, excavationSaving3;
+            
+            if (emissionLevel === 'high') {
+                // High emissions (>100,000 kg)
+                excavationSaving1 = Math.round(emissionsData.excavation * 0.60); // 60% for equipment
+                excavationSaving2 = Math.round(emissionsData.excavation * 0.30); // 30% for electrification
+                excavationSaving3 = Math.round(emissionsData.excavation * 0.10); // 10% for logistics
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Heavy Equipment Optimization',
+                    excavationSaving1,
+                    'Implement AI-powered equipment scheduling, predictive maintenance, right-size machinery'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Electrification of Mining Equipment',
+                    excavationSaving2,
+                    'Transition to electric excavators and haul trucks, install charging infrastructure'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Advanced Site Logistics',
+                    excavationSaving3,
+                    'Implement autonomous haulage systems, optimize material flow, reduce empty runs'
+                ));
+                
+            } else if (emissionLevel === 'medium') {
+                // Medium emissions (50,000-100,000 kg)
+                excavationSaving1 = Math.round(emissionsData.excavation * 0.55); // 55% for equipment
+                excavationSaving2 = Math.round(emissionsData.excavation * 0.30); // 30% for electrification
+                excavationSaving3 = Math.round(emissionsData.excavation * 0.15); // 15% for logistics
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Equipment Efficiency Program',
+                    excavationSaving1,
+                    'Implement idle reduction policies, schedule equipment maintenance, train operators'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Transition to Electric/Hybrid Equipment',
+                    excavationSaving2,
+                    'Phase in electric excavators, consider hybrid haul trucks, evaluate battery tools'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Site Logistics Improvement',
+                    excavationSaving3,
+                    'Optimize material movement paths, reduce vehicle movements, implement just-in-time delivery'
+                ));
+                
+            } else {
+                // Low emissions (<50,000 kg)
+                excavationSaving1 = Math.round(emissionsData.excavation * 0.50); // 50% for equipment
+                excavationSaving2 = Math.round(emissionsData.excavation * 0.30); // 30% for electrification
+                excavationSaving3 = Math.round(emissionsData.excavation * 0.20); // 20% for logistics
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Optimize Equipment Usage',
+                    excavationSaving1,
+                    'Implement idle reduction policies, schedule maintenance, train operators'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Transition to Electric/Hybrid Equipment',
+                    excavationSaving2,
+                    'Research electric excavators, consider hybrid haul trucks, evaluate battery tools'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Improve Site Logistics',
+                    excavationSaving3,
+                    'Optimize material movement paths, reduce unnecessary movements, implement delivery planning'
+                ));
+            }
+            
+            const excavationTotalSavings = excavationSaving1 + excavationSaving2 + excavationSaving3;
+            const excavationReductionPercent = Math.round((excavationTotalSavings / emissionsData.excavation) * 100);
+            
+            document.getElementById('excavationTotalSavings').textContent = excavationTotalSavings.toLocaleString() + ' kg CO₂/year';
+            document.getElementById('excavationReductionPercent').textContent = excavationReductionPercent + '% reduction in excavation emissions';
+        }
+
+        function updateWastePathway(emissionLevel) {
+            const timeline = document.getElementById('wasteTimeline');
+            timeline.innerHTML = '';
+            
+            let wasteSaving1, wasteSaving2, wasteSaving3;
+            
+            if (emissionLevel === 'high') {
+                // High emissions (>100,000 kg)
+                wasteSaving1 = Math.round(emissionsData.waste * 0.60); // 60% for recycling
+                wasteSaving2 = Math.round(emissionsData.waste * 0.25); // 25% for reduction
+                wasteSaving3 = Math.round(emissionsData.waste * 0.15); // 15% for composting
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Industrial Waste Recycling Program',
+                    wasteSaving1,
+                    'Implement comprehensive recycling for all waste streams, partner with specialized recyclers'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Waste Reduction Initiative',
+                    wasteSaving2,
+                    'Material substitution, process optimization to minimize waste, circular economy approaches'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Organic Waste Management',
+                    wasteSaving3,
+                    'On-site composting, anaerobic digestion, partnership with organic waste processors'
+                ));
+                
+            } else if (emissionLevel === 'medium') {
+                // Medium emissions (50,000-100,000 kg)
+                wasteSaving1 = Math.round(emissionsData.waste * 0.55); // 55% for recycling
+                wasteSaving2 = Math.round(emissionsData.waste * 0.25); // 25% for reduction
+                wasteSaving3 = Math.round(emissionsData.waste * 0.20); // 20% for composting
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Comprehensive Recycling Program',
+                    wasteSaving1,
+                    'Set up recycling stations, educate team on sorting, partner with recycling vendors'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Single-Use Plastic Reduction',
+                    wasteSaving2,
+                    'Eliminate disposable items, switch to bulk dispensers, providereusable alternatives'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Organic Waste Composting',
+                    wasteSaving3,
+                    'Set up compost bins, partner with local composting service, educate staff'
+                ));
+                
+            } else {
+                // Low emissions (<50,000 kg)
+                wasteSaving1 = Math.round(emissionsData.waste * 0.50); // 50% for recycling
+                wasteSaving2 = Math.round(emissionsData.waste * 0.25); // 25% for reduction
+                wasteSaving3 = Math.round(emissionsData.waste * 0.25); // 25% for composting
+                
+                timeline.appendChild(createTimelineItem(
+                    '1. Implement Comprehensive Recycling',
+                    wasteSaving1,
+                    'Set up clearly labeled recycling stations, educate team, partner with vendor'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '2. Reduce Single-Use Plastics',
+                    wasteSaving2,
+                    'Provide reusable water bottles, switch to bulk dispensers, eliminate disposables'
+                ));
+                
+                timeline.appendChild(createTimelineItem(
+                    '3. Compost Organic Waste',
+                    wasteSaving3,
+                    'Set up compost bins in break areas, partner with service, educate staff'
+                ));
+            }
+            
+            const wasteTotalSavings = wasteSaving1 + wasteSaving2 + wasteSaving3;
+            const wasteReductionPercent = Math.round((wasteTotalSavings / emissionsData.waste) * 100);
+            
+            document.getElementById('wasteTotalSavings').textContent = wasteTotalSavings.toLocaleString() + ' kg CO₂/year';
+            document.getElementById('wasteReductionPercent').textContent = wasteReductionPercent + '% reduction in waste emissions';
+        }
+
+        function createTimelineItem(title, savings, description) {
+            const item = document.createElement('div');
+            item.className = 'timeline-item';
+            
+            const titleElement = document.createElement('h4');
+            titleElement.className = 'h6';
+            titleElement.textContent = title;
+            
+            const savingsElement = document.createElement('p');
+            savingsElement.innerHTML = `Potential savings: <strong>${savings.toLocaleString()} kg CO₂/year</strong>`;
+            
+            const descList = document.createElement('ul');
+            description.split(',').forEach(point => {
+                const li = document.createElement('li');
+                li.textContent = point.trim();
+                descList.appendChild(li);
+            });
+            
+            item.appendChild(titleElement);
+            item.appendChild(savingsElement);
+            item.appendChild(descList);
+            
+            return item;
+        }
+
+        function updateTimeline() {
+            const currentYear = new Date().getFullYear();
+            const timelineBody = document.getElementById('timelineBody');
+            
+            // Clear existing rows
+            timelineBody.innerHTML = '';
+            
+            // Determine timeline based on emission level
+            let yearsToNeutrality = 3;
+            let reductionSteps = [0.6, 0.3, 0.1, 0];
+            let actionDescriptions = [
+                'Energy efficiency measures and initial equipment upgrades',
+                'Transportation electrification and waste reduction',
+                'Complete transition to renewable energy',
+                'Carbon neutral achieved through offsets'
+            ];
+            
+            if (emissionsData.total > 100000) {
+                yearsToNeutrality = 5;
+                reductionSteps = [0.8, 0.6, 0.4, 0.2, 0.05, 0];
+                actionDescriptions = [
+                    'Initial energy audits and efficiency projects',
+                    'Begin fleet electrification and renewable energy transition',
+                    'Major equipment upgrades and process optimization',
+                    'Advanced waste management and carbon capture',
+                    'Final transition to 100% renewable energy',
+                    'Carbon neutral achieved through comprehensive program'
+                ];
+            } else if (emissionsData.total > 50000) {
+                yearsToNeutrality = 4;
+                reductionSteps = [0.7, 0.5, 0.2, 0.05, 0];
+                actionDescriptions = [
+                    'Energy efficiency measures',
+                    'EV transition and waste reduction',
+                    'Equipment upgrades',
+                    'Final optimization',
+                    'Carbon neutral achieved'
+                ];
+            }
+            
+            // Create baseline row
+            const baselineRow = createTimelineRow(
+                currentYear, 
+                emissionsData.total, 
+                0, 
+                'Baseline established'
+            );
+            timelineBody.appendChild(baselineRow);
+            
+            // Create timeline rows
+            for (let i = 0; i < yearsToNeutrality; i++) {
+                const year = currentYear + i + 1;
+                const reduction = Math.round((1 - reductionSteps[i]) * 100);
+                const emissions = Math.round(emissionsData.total * reductionSteps[i]);
+                
+                const row = createTimelineRow(
+                    year,
+                    emissions,
+                    reduction,
+                    actionDescriptions[i]
+                );
+                
+                timelineBody.appendChild(row);
+            }
+            
+            // Add neutral row
+            const neutralRow = createTimelineRow(
+                currentYear + yearsToNeutrality + 1,
+                0,
+                100,
+                actionDescriptions[yearsToNeutrality]
+            );
+            neutralRow.classList.add('table-success');
+            timelineBody.appendChild(neutralRow);
+        }
+
+        function createTimelineRow(year, emissions, reduction, actions) {
+            const row = document.createElement('tr');
+            
+            const yearCell = document.createElement('td');
+            yearCell.textContent = year;
+            row.appendChild(yearCell);
+            
+            const emissionsCell = document.createElement('td');
+            emissionsCell.textContent = emissions === 0 ? '0 kg' : emissions.toLocaleString() + ' kg';
+            row.appendChild(emissionsCell);
+            
+            const reductionCell = document.createElement('td');
+            reductionCell.textContent = reduction + '%';
+            row.appendChild(reductionCell);
+            
+            const actionsCell = document.createElement('td');
+            actionsCell.textContent = actions;
+            row.appendChild(actionsCell);
+            
+            return row;
+        }
+
+        function initializeCharts() {
+            // Main Emissions Chart
+            const emissionsCtx = document.getElementById('emissionsChart').getContext('2d');
+            new Chart(emissionsCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Energy', 'Transportation', 'Excavation', 'Waste'],
+                    datasets: [{
+                        data: [emissionsData.energy, emissionsData.transport, emissionsData.excavation, emissionsData.waste],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(75, 192, 192, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.raw || 0;
+                                    const percentage = Math.round((value / emissionsData.total) * 100);
+                                    return `${label}: ${value} kg (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Energy Chart
+            const energyCtx = document.getElementById('energyChart').getContext('2d');
+            new Chart(energyCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current', 'Recommended Savings', 'Potential Savings'],
+                    datasets: [{
+                        label: 'kg CO₂',
+                        data: [
+                            emissionsData.energy,
+                            emissionsData.energy * 0.7,
+                            emissionsData.energy * 0.3
+                        ],
+                        backgroundColor: [
+                            'rgba(255, 99, 132, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(54, 162, 235, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // Transport Chart
+            const transportCtx = document.getElementById('transportChart').getContext('2d');
+            new Chart(transportCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current', 'Recommended Savings', 'Potential Savings'],
+                    datasets: [{
+                        label: 'kg CO₂',
+                        data: [
+                            emissionsData.transport,
+                            emissionsData.transport * 0.7,
+                            emissionsData.transport * 0.3
+                        ],
+                        backgroundColor: [
+                            'rgba(255, 206, 86, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(54, 162, 235, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // Excavation Chart
+            const excavationCtx = document.getElementById('excavationChart').getContext('2d');
+            new Chart(excavationCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current', 'Recommended Savings', 'Potential Savings'],
+                    datasets: [{
+                        label: 'kg CO₂',
+                        data: [
+                            emissionsData.excavation,
+                            emissionsData.excavation * 0.7,
+                            emissionsData.excavation * 0.3
+                        ],
+                        backgroundColor: [
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(255, 99, 132, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // Waste Chart
+            const wasteCtx = document.getElementById('wasteChart').getContext('2d');
+            new Chart(wasteCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Current', 'Recommended Savings', 'Potential Savings'],
+                    datasets: [{
+                        label: 'kg CO₂',
+                        data: [
+                            emissionsData.waste,
+                            emissionsData.waste * 0.7,
+                            emissionsData.waste * 0.3
+                        ],
+                        backgroundColor: [
+                            'rgba(75, 192, 192, 0.7)',
+                            'rgba(54, 162, 235, 0.7)',
+                            'rgba(255, 206, 86, 0.7)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            
+            // Reduction Chart
+            const reductionCtx = document.getElementById('reductionChart').getContext('2d');
+            
+            // Determine timeline based on emission level
+            let years = [];
+            let reductionData = [];
+            const currentYear = new Date().getFullYear();
+            
+            if (emissionsData.total > 100000) {
+                years = [currentYear, currentYear+1, currentYear+2, currentYear+3, currentYear+4, currentYear+5];
+                reductionData = [
+                    emissionsData.total,
+                    Math.round(emissionsData.total * 0.8),
+                    Math.round(emissionsData.total * 0.6),
+                    Math.round(emissionsData.total * 0.4),
+                    Math.round(emissionsData.total * 0.2),
+                    Math.round(emissionsData.total * 0.05),
+                    0
+                ];
+            } else if (emissionsData.total > 50000) {
+                years = [currentYear, currentYear+1, currentYear+2, currentYear+3, currentYear+4];
+                reductionData = [
+                    emissionsData.total,
+                    Math.round(emissionsData.total * 0.7),
+                    Math.round(emissionsData.total * 0.5),
+                    Math.round(emissionsData.total * 0.2),
+                    Math.round(emissionsData.total * 0.05),
+                    0
+                ];
+            } else {
+                years = [currentYear, currentYear+1, currentYear+2, currentYear+3];
+                reductionData = [
+                    emissionsData.total,
+                    Math.round(emissionsData.total * 0.6),
+                    Math.round(emissionsData.total * 0.3),
+                    Math.round(emissionsData.total * 0.1),
+                    0
+                ];
+            }
+            
+            new Chart(reductionCtx, {
+                type: 'line',
+                data: {
+                    labels: years,
+                    datasets: [{
+                        label: 'Projected Emissions (kg CO₂)',
+                        data: reductionData,
+                        fill: false,
+                        borderColor: 'rgb(75, 192, 192)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>
